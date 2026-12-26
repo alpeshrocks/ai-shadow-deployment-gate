@@ -1,0 +1,22 @@
+ShadowGate Summary | model=offline_heuristic_candidate
+Dataset coverage   | 120/120 cases
+--------------------------------------------------------------------------
+Pipeline                           Acc    Esc%    Cost/1k   MaxLoss   SavVsLeg
+--------------------------------------------------------------------------
+all_human                       48.3% 100.0% $   12,000 $      12 $  196,671
+legacy_rules                    62.5%  40.0% $  208,670 $   1,866 $        0
+raw_model                       78.3%  38.3% $  355,000 $   3,359 $ -146,329
+dollar_gated                    56.7%  91.7% $   11,000 $      12 $  197,671
+sme_clean_gated                 56.7%  91.7% $   11,000 $      12 $  197,671
+sme_noisy_15pct                 78.3%  30.0% $  151,200 $   1,866 $   57,472
+--------------------------------------------------------------------------
+Promotion Gates:
+  - [accuracy_only  ] offline_heuristic_candidate            -> PROMOTE
+  - [dollar_weighted] offline_heuristic_candidate            -> ROLLBACK
+  - [dollar_weighted] offline_heuristic_candidate+dollar_gate -> CANARY
+  - [dollar_weighted] offline_heuristic_candidate+dollar_gate+sme_clean -> CANARY
+Drift Day-15       | level=ALERT PSI=0.256 KS=0.200
+Drift Day-30       | level=ALERT PSI=2.658 KS=0.550
+Flywheel (clean)   | overrides=12 proposed=3 accepted=3 blocked=0 harmful_missed=0
+Flywheel (15% nsy) | overrides=14 proposed=5 accepted=4 blocked=1 harmful_blocked=1 harmful_missed=1
+Scorecard written  | results/scorecard_demo.html
